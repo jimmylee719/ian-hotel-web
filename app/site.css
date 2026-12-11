@@ -927,47 +927,92 @@ main.home ~ .foot-band {
   margin-top: 0;
 }
 
-/* ---------- hero: copy | arch | vertical tagline ---------- */
-.home-hero {
+/* ---------- line scene (2026-12-11): the city in brand-blue lines, the tagline over its sky, the story below ---------- */
+.line-scene {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 440px minmax(0, 1fr);
-  grid-template-areas: "copy arch title";
-  gap: 44px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
   /* The bottom padding leaves room for the upper half of the floating booking bar. */
-  padding: var(--space-5) 0 calc(var(--space-7) + 48px);
+  padding: var(--space-3) 0 calc(var(--space-7) + 48px);
 }
-.home-hero .tagline {
-  grid-area: title;
-  font-size: 38px;
+.line-scene-stage {
+  position: relative;
+  grid-area: 1 / 1;
+  aspect-ratio: 1440 / 800;
+  color: var(--color-brand);
+}
+.line-scene-poster,
+.line-scene-mount {
+  position: absolute;
+  inset: 0;
+}
+.line-scene-poster svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.line-scene-poster-tall {
+  display: none;
+}
+.line-scene-mount:empty {
+  display: none;
+}
+.line-scene-copy {
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: start;
+  position: relative;
+  display: flex;
+  gap: var(--space-5);
+  padding-top: var(--space-4);
+}
+.line-scene .tagline {
+  font-size: 32px;
   letter-spacing: 0.24em;
-  height: 470px;
-  color: var(--color-on-ink);
+  height: 360px;
+  margin: 0;
+  color: var(--color-ink);
 }
-.home-hero .tagline span + span {
+.line-scene .tagline span + span {
   padding-top: 1.2em;
 }
-.home-hero .arch-photo {
-  grid-area: arch;
-}
-.home-hero-copy {
-  grid-area: copy;
-  font-family: var(--font-cjk);
-  font-size: 15px;
-  line-height: 2.1;
-  color: var(--color-on-ink-muted);
-}
-.home-hero-copy p {
+.line-scene-en {
+  writing-mode: vertical-rl;
   margin: 0;
-  max-width: 22em;
-}
-.home-hero-copy .home-hero-en {
   font-family: var(--font-en-stack);
   font-style: italic;
-  font-size: 26px;
-  line-height: 1.35;
-  color: var(--color-on-ink-accent);
-  margin-bottom: var(--space-3);
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  color: var(--color-accent);
+}
+.line-scene-captions {
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: var(--space-4) 0 0;
+  border-top: 1px solid var(--color-line);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+.line-scene-captions li {
+  font-family: var(--font-cjk);
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--color-muted-text);
+}
+.line-scene-captions p {
+  margin: 0;
+}
+.line-scene-num {
+  display: block;
+  font-family: var(--font-en-stack);
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--color-brand);
+  margin-bottom: var(--space-1);
+}
+.line-scene-captions .text-link {
+  margin-top: var(--space-2);
 }
 
 /* ---------- floating booking bar: paper card overlapping the ink/paper edge by half its height ---------- */
@@ -1042,38 +1087,16 @@ html:lang(en) .home-statement-text {
 }
 
 @media (max-width: 1100px) {
-  .home-hero {
-    gap: var(--space-5);
+  .line-scene .tagline {
+    font-size: 24px;
+    height: 272px;
   }
-  .home-hero .tagline {
-    font-size: 32px;
-    height: 400px;
+  .line-scene-captions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* Stacked: tagline (horizontal) above the arch, copy below it. */
 @media (max-width: 900px) {
-  .home-hero {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "title" "arch" "copy";
-    gap: var(--space-4);
-    padding-top: var(--space-3);
-  }
-  .home-hero .tagline {
-    writing-mode: horizontal-tb;
-    height: auto;
-    justify-self: start;
-    font-size: 28px;
-    letter-spacing: 0.16em;
-    line-height: 1.5;
-  }
-  .home-hero .tagline span + span {
-    margin: 0;
-    padding: 0;
-  }
-  .home-hero-copy p {
-    max-width: 34em;
-  }
   .home-statement {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-3);
@@ -1086,18 +1109,11 @@ html:lang(en) .home-statement-text {
 @media (max-width: 700px) {
   /* The stacked bar is tall and its height varies by locale, so it overlaps the hero by a fixed amount instead of
      half its height. */
-  .home-hero {
+  .line-scene {
     padding-bottom: calc(var(--space-6) + 72px);
   }
   .home-booking {
     transform: translateY(-72px);
-  }
-  .home-hero .tagline {
-    font-size: 24px;
-    letter-spacing: 0.12em;
-  }
-  .home-hero-copy .home-hero-en {
-    font-size: 21px;
   }
   .home-booking .booking {
     margin-top: 0;
@@ -1643,4 +1659,46 @@ html:lang(en) .home-statement-text {
   color: var(--color-muted-text);
   font-size: 15px;
   overflow-wrap: anywhere;
+}
+
+/* line-scene: phones — tagline above a tall poster, the story stacked under it */
+@media (max-width: 767px) {
+  .line-scene-copy {
+    grid-area: auto;
+    order: -1;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-top: var(--space-2);
+  }
+  .line-scene .tagline {
+    writing-mode: horizontal-tb;
+    height: auto;
+    font-size: 26px;
+    letter-spacing: 0.14em;
+  }
+  .line-scene .tagline span + span {
+    margin: 0;
+    padding: 0;
+  }
+  .line-scene-en {
+    writing-mode: horizontal-tb;
+    font-size: 18px;
+  }
+  .line-scene-stage {
+    grid-area: auto;
+    aspect-ratio: 390 / 400;
+    max-height: 60vh;
+  }
+  .line-scene-poster-wide {
+    display: none;
+  }
+  .line-scene-poster-tall {
+    display: block;
+  }
+  .line-scene-captions {
+    position: static;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+  }
 }

@@ -64,7 +64,14 @@
     "chapterRoomsEn": "Rooms",
     "chapterSpacesEn": "Shared spaces",
     "chapterAccessEn": "Getting here",
-    "storyMore": "閱讀品牌故事"
+    "storyMore": "閱讀品牌故事",
+    "scene": {
+      "arrive": "從捷運南京三民站 4 號出口出來，沿著南京東路走到樓下。",
+      "desk": "搭電梯上五樓，櫃台的燈 24 小時都亮著。",
+      "room": "白天走進城市，晚上回到像家一樣的房間。",
+      "light": "在南京東路五段的五樓，替遠道而來的你留一盞燈。",
+      "cta": "查詢空房"
+    }
   },
   "booking": {
     "title": "查詢空房",

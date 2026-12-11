@@ -64,7 +64,14 @@
     "chapterRoomsEn": "Rooms",
     "chapterSpacesEn": "Shared spaces",
     "chapterAccessEn": "Getting here",
-    "storyMore": "ブランドストーリーを読む"
+    "storyMore": "ブランドストーリーを読む",
+    "scene": {
+      "arrive": "MRT 南京三民駅の 4 番出口を出て、南京東路を歩けば私たちの建物です。",
+      "desk": "エレベーターで 5 階へ。フロントの明かりは 24 時間灯っています。",
+      "room": "昼は街へ、夜はわが家のような部屋へ。",
+      "light": "南京東路五段の五階で、遠くから訪れるあなたのために明かりを灯しています。",
+      "cta": "空室を検索"
+    }
   },
   "booking": {
     "title": "空室を検索",

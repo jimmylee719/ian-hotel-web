@@ -32,9 +32,9 @@ describe("renderPoster", () => {
 
 describe("renderPoster on a portrait canvas", () => {
   it("uses the portrait pose and leaves out the detail objects", () => {
-    const svg = renderPoster({ width: 390, height: 560 });
+    const svg = renderPoster({ width: 390, height: 400 });
     expect(svg).toContain('data-id="nk-building"');
     expect(svg).not.toContain('data-id="neighbours"');
-    expect(svg).not.toBe(renderPoster({ width: 390, height: 560, pose: undefined, detail: true }));
+    expect(svg).not.toBe(renderPoster({ width: 390, height: 400, pose: undefined, detail: true }));
   });
 });

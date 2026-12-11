@@ -4,9 +4,9 @@ import { BookingBar } from "@/components/layout/BookingBar";
 import { INLINE_BOOKING_ID } from "@/components/site/BookingDock";
 import { loadProperty, loadRooms } from "@/components/site/data";
 import { JsonLd } from "@/components/site/JsonLd";
-import { ArchPhoto } from "@/components/site/sections/ArchPhoto";
 import { Band } from "@/components/site/sections/Band";
 import { Chapter } from "@/components/site/sections/Chapter";
+import { LineScene } from "@/components/site/sections/LineScene";
 import { PhotoGrid3 } from "@/components/site/sections/PhotoGrid3";
 import { PhotoSplit } from "@/components/site/sections/PhotoSplit";
 import { RatingsStrip } from "@/components/site/sections/RatingsStrip";
@@ -59,20 +59,13 @@ export default async function Home({ params }: Props) {
     <main id="main" className="wrap home">
       {property && <JsonLd data={hotelJsonLd(property, locale)} />}
 
-      <Band theme="ink" className="home-hero-band">
-        <section className="home-hero">
-          <h1 className="tagline" lang={taglineLang}>
-            <span>{t("taglineFirst")}</span>
-            <span>{t("taglineSecond")}</span>
-          </h1>
-          <ArchPhoto src={HOME_PHOTOS.arch} alt={t("storyPhotoAlt")} priority />
-          <div className="home-hero-copy">
-            <p className="home-hero-en" lang="en">
-              {t("taglineEn")}
-            </p>
-            <p>{t("intro")}</p>
-          </div>
-        </section>
+      <Band theme="paper" className="line-scene-band">
+        <LineScene
+          tagline={{ first: t("taglineFirst"), second: t("taglineSecond"), en: t("taglineEn"), lang: taglineLang }}
+          captions={{ arrive: t("scene.arrive"), desk: t("scene.desk"), room: t("scene.room"), light: t("scene.light") }}
+          cta={t("scene.cta")}
+          ctaHref={`#${INLINE_BOOKING_ID}`}
+        />
       </Band>
 
       <Band theme="paper" className="home-booking-band">

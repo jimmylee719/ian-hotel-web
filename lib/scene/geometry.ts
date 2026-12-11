@@ -32,9 +32,9 @@ const H = BUILDING.floors * FLOOR;
 const FRONT = BUILDING.d / 2; // z of the street facade
 
 /** The poster's view (beat 1): the logo's composition, seen from across Nanjing E. Rd. */
-export const POSTER_POSE: CameraPose = { position: [-18, 26, 120], target: [-12, 30, -60], fov: 42 };
+export const POSTER_POSE: CameraPose = { position: [-30, 26, 120], target: [-26, 44, -60], fov: 42 };
 /** Portrait screens: the building and 101 side by side, looking up from the street. */
-export const POSTER_POSE_PORTRAIT: CameraPose = { position: [0, 14, 90], target: [50, 50, -300], fov: 64 };
+export const POSTER_POSE_PORTRAIT: CameraPose = { position: [0, 14, 90], target: [50, 46, -300], fov: 56 };
 /** The poster pose for a canvas aspect ratio (width / height). */
 export function posterPose(aspect: number): CameraPose {
   return aspect < 1 ? POSTER_POSE_PORTRAIT : POSTER_POSE;

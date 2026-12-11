@@ -64,7 +64,14 @@
     "chapterRoomsEn": "Rooms",
     "chapterSpacesEn": "Shared spaces",
     "chapterAccessEn": "Getting here",
-    "storyMore": "Read our story"
+    "storyMore": "Read our story",
+    "scene": {
+      "arrive": "Come up from exit 4 of Nanjing Sanmin MRT station and walk along Nanjing East Road to our door.",
+      "desk": "Take the lift to the fifth floor, where the front desk is lit around the clock.",
+      "room": "Spend the day out in the city, and come back at night to a room that feels like home.",
+      "light": "On the fifth floor of Nanjing East Road, we keep a light on for you.",
+      "cta": "Check availability"
+    }
   },
   "booking": {
     "title": "Check availability",
