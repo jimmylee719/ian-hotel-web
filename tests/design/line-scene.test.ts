@@ -72,6 +72,9 @@ describe("line scene styles", () => {
     expect(li.length).toBeGreaterThan(0);
     for (const rule of li) expect(rule).not.toMatch(/position:\s*absolute/);
     expect(li[0]).toMatch(/grid-area:\s*1\s*\/\s*1/);
+    // One column: the poster layout's four-column grid must not squeeze the live caption into a quarter.
+    const ol = live.match(/\.line-scene\[data-live\] \.line-scene-captions\s*\{([^}]*)\}/)?.[1] ?? "";
+    expect(ol).toMatch(/grid-template-columns:\s*minmax\(0,\s*1fr\)/);
   });
 
   it("sets the pinned height for desktop and phones", () => {

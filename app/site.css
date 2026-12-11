@@ -1057,6 +1057,7 @@ main.home ~ .foot-band {
   align-self: end;
   /* Every caption sits in the same cell, so the block is as tall as the tallest one and never grows over the stage. */
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   /* Above the floating booking bar. */
   margin: 0 0 calc(var(--space-8) + 40px);
   padding: 0;
