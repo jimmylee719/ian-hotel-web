@@ -15,10 +15,12 @@ traveller arriving and checking in, and chose **real 3D lines (three.js)** over 
   logo's language (thin blue lines on paper), ending at 查詢空房.
 - It must not cost bookings: the booking bar stays reachable at every moment, first paint is never blocked, phones
   stay smooth.
-- The brand blue returns as the site's accent colour (the scene alone in blue on a brown site would look bolted on).
+- **The whole public site moves to the brand blue** (owner decision 2026-12-11, "Whole site to blue"): tokens in
+  app/globals.css change, every public page is re-checked for contrast and looks at 1440 and 390 in four locales.
+  Admin keeps its own look. `--color-gold` is retired on the public site; amber exists only as lit lamps in the scene.
 
 ## Non-goals
-No change to booking, admin, SiteMinder, content model or other pages' layouts. No photographs replaced (the line scene
+No change to booking flow, admin, SiteMinder, content model or other pages' layouts (their colours do change, see below). No photographs replaced (the line scene
 is the story; photographs stay the proof below it). No sound. No new facts in copy.
 
 ## Anti-goals (failure even if it works)
