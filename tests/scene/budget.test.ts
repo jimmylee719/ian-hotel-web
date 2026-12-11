@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { findSceneChunk, SCENE_BUDGET_BYTES } from "@/scripts/check-scene-budget";
+import { findSceneChunk, SCENE_BUDGET_BYTES, sceneChunks } from "@/scripts/check-scene-budget";
 
 function fixture(files: Record<string, string>): string {
   const dir = mkdtempSync(path.join(tmpdir(), "scene-budget-"));
@@ -28,5 +28,19 @@ describe("findSceneChunk", () => {
 
   it("budget is 180 KB", () => {
     expect(SCENE_BUDGET_BYTES).toBe(180 * 1024);
+  });
+});
+
+describe("sceneChunks", () => {
+  it("sums every chunk carrying three.js or the line scene, not only the largest", () => {
+    const dir = fixture({
+      "a/core.js": "class BufferGeometry{}" + "a".repeat(400),
+      "b/render.js": "class WebGLRenderer{}" + "b".repeat(400),
+      "c/lines.js": "LineSegmentsGeometry" + "c".repeat(400),
+      "d/app.js": "console.log(1)",
+    });
+    const hit = sceneChunks(dir);
+    expect(hit.files.map((f) => path.basename(f)).sort()).toEqual(["core.js", "lines.js", "render.js"]);
+    expect(hit.gzipBytes).toBeGreaterThan(findSceneChunk(dir)!.gzipBytes);
   });
 });

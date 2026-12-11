@@ -58,4 +58,25 @@ describe("line scene styles", () => {
     const block = mobile.slice(0, mobile.indexOf("\n}\n"));
     expect(block).toMatch(/\.line-scene-captions\s*\{[^}]*position:\s*static/);
   });
+
+  it("keeps every live caption and the CTA in the accessibility tree and focusable", () => {
+    const live = css.slice(css.indexOf("/* Live (the 3D scene runs)"), css.indexOf("/* line-scene: phones"));
+    expect(live.length).toBeGreaterThan(100);
+    expect(live).not.toMatch(/visibility:\s*hidden/);
+    expect(live).toMatch(/\.line-scene-captions li:focus-within/);
+  });
+
+  it("sizes the live caption block to its tallest caption, so none grows over the stage", () => {
+    const live = css.slice(css.indexOf("/* Live (the 3D scene runs)"));
+    const li = live.match(/\.line-scene\[data-live\] \.line-scene-captions li\s*\{([^}]*)\}/g) ?? [];
+    expect(li.length).toBeGreaterThan(0);
+    for (const rule of li) expect(rule).not.toMatch(/position:\s*absolute/);
+    expect(li[0]).toMatch(/grid-area:\s*1\s*\/\s*1/);
+  });
+
+  it("sets the pinned height for desktop and phones", () => {
+    const heights = [...css.matchAll(/\.line-scene\[data-live\]\s*\{[^}]*height:\s*(\d+)svh/g)].map((m) => m[1]);
+    expect(heights).toEqual(expect.arrayContaining(["400", "300"]));
+  });
 });
+

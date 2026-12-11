@@ -69,7 +69,6 @@ export function startScene({ mount, section }: { mount: HTMLElement; section: HT
     return travel > 0 ? Math.min(1, Math.max(0, -rect.top / travel)) : 0;
   }
 
-  let drift = 0;
   function apply(state: SceneState) {
     const { pose } = state;
     camera.fov = fitFov(pose.fov, camera.aspect);
@@ -79,7 +78,6 @@ export function startScene({ mount, section }: { mount: HTMLElement; section: HT
     for (const b of built) {
       const off = state.offsets[b.id];
       b.group.position.set(off ? off[0] : 0, off ? off[1] : 0, off ? off[2] : 0);
-      if (b.id === "cloud") b.group.position.x += drift;
       const total = b.lines.reduce((s, l) => s + l.segments, 0);
       let left = Math.round(total * (state.draw[b.id] ?? 0));
       for (const l of b.lines) {
@@ -121,25 +119,10 @@ export function startScene({ mount, section }: { mount: HTMLElement; section: HT
     if (!frame) frame = requestAnimationFrame(() => draw());
   };
 
-  // The idle loop only drifts the cloud, at ~20 fps, while the section is on screen and the tab visible.
-  let inView = true;
-  let idle = 0;
-  const io = new IntersectionObserver(([e]) => {
-    inView = e.isIntersecting;
-    schedule();
-  });
-  io.observe(section);
-  function schedule() {
-    window.clearInterval(idle);
-    idle = 0;
-    if (inView && document.visibilityState === "visible") {
-      idle = window.setInterval(() => {
-        drift = Math.sin(performance.now() / 4000) * 6;
-        draw(true);
-      }, 50);
-    }
-  }
-  const onVisibility = () => schedule();
+  // Renders only when something changes (scroll, resize, tab shown again): no timer, so an idle page costs nothing.
+  const onVisibility = () => {
+    if (document.visibilityState === "visible") draw(true);
+  };
   const onResize = () => {
     resize();
     draw(true);
@@ -150,8 +133,6 @@ export function startScene({ mount, section }: { mount: HTMLElement; section: HT
     if (stopped) return;
     stopped = true;
     if (frame) cancelAnimationFrame(frame);
-    window.clearInterval(idle);
-    io.disconnect();
     window.removeEventListener("scroll", request);
     window.removeEventListener("resize", onResize);
     document.removeEventListener("visibilitychange", onVisibility);
@@ -182,6 +163,5 @@ export function startScene({ mount, section }: { mount: HTMLElement; section: HT
   section.dataset.live = "";
   resize();
   draw(true);
-  schedule();
   return stop;
 }

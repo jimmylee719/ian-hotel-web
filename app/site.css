@@ -1055,35 +1055,36 @@ main.home ~ .foot-band {
 .line-scene[data-live] .line-scene-captions {
   grid-area: 1 / 1;
   align-self: end;
-  position: relative;
-  display: block;
+  /* Every caption sits in the same cell, so the block is as tall as the tallest one and never grows over the stage. */
+  display: grid;
   /* Above the floating booking bar. */
   margin: 0 0 calc(var(--space-8) + 40px);
   padding: 0;
   border: 0;
   max-width: 24em;
-  min-height: 8em;
 }
+/* Inactive captions are only faded, never visibility-hidden: screen readers still read all four in order and the CTA
+   stays in tab order (it shows itself when focused). */
 .line-scene[data-live] .line-scene-captions li {
-  position: absolute;
-  left: 0;
-  bottom: 0;
+  grid-area: 1 / 1;
+  align-self: end;
   font-size: 18px;
   color: var(--color-ink);
   background: color-mix(in srgb, var(--color-paper) 86%, transparent);
   padding: var(--space-2) var(--space-3);
   opacity: 0;
-  visibility: hidden;
+  pointer-events: none;
 }
 .line-scene[data-settled] .line-scene-captions li {
-  transition: opacity 0.45s var(--ease), visibility 0.45s;
+  transition: opacity 0.45s var(--ease);
 }
 .line-scene[data-beat="1"] .line-scene-captions li[data-beat="1"],
 .line-scene[data-beat="2"] .line-scene-captions li[data-beat="2"],
 .line-scene[data-beat="3"] .line-scene-captions li[data-beat="3"],
-.line-scene[data-beat="4"] .line-scene-captions li[data-beat="4"] {
+.line-scene[data-beat="4"] .line-scene-captions li[data-beat="4"],
+.line-scene[data-live] .line-scene-captions li:focus-within {
   opacity: 1;
-  visibility: visible;
+  pointer-events: auto;
 }
 
 /* ---------- floating booking bar: paper card overlapping the ink/paper edge by half its height ---------- */
@@ -1785,11 +1786,10 @@ html:lang(en) .home-statement-text {
   }
   .line-scene[data-live] .line-scene-captions {
     grid-area: auto;
+    max-width: none;
     margin: 0 0 calc(var(--space-7) + 56px);
-    min-height: 7.5em;
   }
   .line-scene[data-live] .line-scene-captions li {
     font-size: 16px;
-    right: 0;
   }
 }
