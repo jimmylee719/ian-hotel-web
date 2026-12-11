@@ -166,7 +166,7 @@ const suitcase: Vec3[][] = [
 
 // ---------- beat 3: 5F ----------
 
-const F5 = 4 * FLOOR; // floor level of 5F
+export const F5 = 4 * FLOOR; // floor level of 5F
 const lift: Vec3[][] = [rectZ(4.2, 0.2, 6.6, 2.8, FRONT + 0.05), [[5.4, 0.2, FRONT + 0.05], [5.4, 2.8, FRONT + 0.05]]];
 const windowF5: Vec3[][] = [rectZ(-BUILDING.w / 2 + 0.4, F5 + 0.6, BUILDING.w / 2 - 0.4, F5 + 2.6, FRONT + 0.02)];
 const frontDesk: Vec3[][] = [...box(-2, 1, 5, 1.2, 1.1, F5), rectZ(-4.5, F5 + 1.1, 0.5, F5 + 1.25, 1.6)];
@@ -177,7 +177,7 @@ const deskLamp: Vec3[][] = [
 
 // ---------- beat 4: a room ----------
 
-const RF = 9 * FLOOR; // a guest room on 10F, front corner
+export const RF = 9 * FLOOR; // a guest room on 10F, front corner
 const room: Vec3[][] = [...box(-3.5, 3.5, 7, 7, FLOOR - 0.3, RF), rectZ(-6, RF + 0.9, -1, RF + 2.5, FRONT - 0.05)];
 const bed: Vec3[][] = [
   ...box(-3.5, 2.6, 3.2, 2.1, 0.5, RF),

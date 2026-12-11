@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { POSTER_POSE, SCENE, type Vec3 } from "@/lib/scene/geometry";
-import { projectPolyline } from "@/lib/scene/project";
+import { fitFov, projectPolyline } from "@/lib/scene/project";
 
 const IDS = ["river", "rainbow-bridge", "taipei-101", "nk-building", "cloud", "mrt-exit", "street", "traveller", "suitcase", "lift", "front-desk", "desk-lamp", "room", "bed", "bed-lamp", "window-5f"];
 
@@ -47,5 +47,22 @@ describe("projectPolyline", () => {
     const t = POSTER_POSE.target;
     const [lo, hi] = projectPolyline([t, [t[0], t[1] + 10, t[2]]], POSTER_POSE, 800, 600);
     expect(hi[1]).toBeLessThan(lo[1]);
+  });
+});
+
+describe("fitFov", () => {
+  it("keeps the fov on a canvas as wide as the design or wider", () => {
+    expect(fitFov(42, 1.8)).toBe(42);
+    expect(fitFov(42, 2.4)).toBe(42);
+  });
+  it("widens the vertical fov on a taller canvas so the horizontal view stays", () => {
+    const f = fitFov(42, 1.2);
+    const hDesign = Math.atan(Math.tan((42 * Math.PI) / 360) * 1.8);
+    const hNow = Math.atan(Math.tan((f * Math.PI) / 360) * 1.2);
+    expect(hNow).toBeCloseTo(hDesign, 6);
+  });
+  it("uses the portrait design below aspect 1", () => {
+    expect(fitFov(56, 390 / 400)).toBeCloseTo(56, 6);
+    expect(fitFov(56, 0.6)).toBeGreaterThan(56);
   });
 });

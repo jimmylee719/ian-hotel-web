@@ -33,3 +33,18 @@ export function projectPolyline(points: Vec3[], pose: CameraPose, width: number,
   }
   return out;
 }
+
+/** The aspect each pose was composed for (the posters): wide 1440 x 800, portrait 390 x 400. */
+const WIDE_ASPECT = 1440 / 800;
+const TALL_ASPECT = 390 / 400;
+
+/**
+ * The vertical field of view that keeps a pose's horizontal framing on a canvas taller than the one it
+ * was composed for (a taller canvas shows more sky and street instead of cropping the sides).
+ */
+export function fitFov(fov: number, aspect: number): number {
+  const design = aspect < 1 ? TALL_ASPECT : WIDE_ASPECT;
+  if (aspect >= design) return fov;
+  const half = (fov * Math.PI) / 360;
+  return (Math.atan(Math.tan(half) * (design / aspect)) * 360) / Math.PI;
+}

@@ -930,10 +930,13 @@ main.home ~ .foot-band {
 /* ---------- line scene (2026-12-11): the city in brand-blue lines, the tagline over its sky, the story below ---------- */
 .line-scene {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
   /* The bottom padding leaves room for the upper half of the floating booking bar. */
   padding: var(--space-3) 0 calc(var(--space-7) + 48px);
+}
+.line-scene-pin {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 .line-scene-stage {
   position: relative;
@@ -1013,6 +1016,74 @@ main.home ~ .foot-band {
 }
 .line-scene-captions .text-link {
   margin-top: var(--space-2);
+}
+.line-scene-mount canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Live (the 3D scene runs): the section is four screens tall, its stage pinned to the viewport, and one caption
+   shows per beat. Without data-live (poster path) everything above stays a plain stacked layout. */
+.line-scene[data-live] {
+  height: 400vh;
+  height: 400svh;
+  padding: 0;
+}
+.line-scene[data-live] .line-scene-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  grid-template-rows: minmax(0, 1fr);
+}
+.line-scene[data-live] .line-scene-stage {
+  aspect-ratio: auto;
+  height: 100%;
+}
+.line-scene[data-ready] .line-scene-poster {
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+/* Transitions only once the scene has settled, so switching from the stacked layout does not fade stale captions. */
+.line-scene[data-settled] .line-scene-copy {
+  transition: opacity 0.5s var(--ease);
+}
+.line-scene[data-live]:not([data-beat="0"]) .line-scene-copy {
+  opacity: 0;
+}
+.line-scene[data-live] .line-scene-captions {
+  grid-area: 1 / 1;
+  align-self: end;
+  position: relative;
+  display: block;
+  /* Above the floating booking bar. */
+  margin: 0 0 calc(var(--space-8) + 40px);
+  padding: 0;
+  border: 0;
+  max-width: 24em;
+  min-height: 8em;
+}
+.line-scene[data-live] .line-scene-captions li {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  font-size: 18px;
+  color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-paper) 86%, transparent);
+  padding: var(--space-2) var(--space-3);
+  opacity: 0;
+  visibility: hidden;
+}
+.line-scene[data-settled] .line-scene-captions li {
+  transition: opacity 0.45s var(--ease), visibility 0.45s;
+}
+.line-scene[data-beat="1"] .line-scene-captions li[data-beat="1"],
+.line-scene[data-beat="2"] .line-scene-captions li[data-beat="2"],
+.line-scene[data-beat="3"] .line-scene-captions li[data-beat="3"],
+.line-scene[data-beat="4"] .line-scene-captions li[data-beat="4"] {
+  opacity: 1;
+  visibility: visible;
 }
 
 /* ---------- floating booking bar: paper card overlapping the ink/paper edge by half its height ---------- */
@@ -1700,5 +1771,25 @@ html:lang(en) .home-statement-text {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-4);
     margin-top: var(--space-3);
+  }
+  .line-scene[data-live] {
+    height: 300vh;
+    height: 300svh;
+  }
+  .line-scene[data-live] .line-scene-pin {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    padding-top: var(--space-2);
+  }
+  .line-scene[data-live] .line-scene-stage {
+    max-height: none;
+  }
+  .line-scene[data-live] .line-scene-captions {
+    grid-area: auto;
+    margin: 0 0 calc(var(--space-7) + 56px);
+    min-height: 7.5em;
+  }
+  .line-scene[data-live] .line-scene-captions li {
+    font-size: 16px;
+    right: 0;
   }
 }
