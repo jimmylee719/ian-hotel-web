@@ -628,7 +628,7 @@
    ink strip above the header band, so the header row keeps its no-wrap layout; the banner text wraps instead. */
 .test-banner {
   background: var(--color-ink);
-  color: var(--color-gold);
+  color: var(--color-on-ink-accent);
   border-bottom: 1px solid var(--color-ink-line);
 }
 .test-banner p {

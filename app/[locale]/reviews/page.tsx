@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHead } from "@/components/site/PageHead";
 import { Photo } from "@/components/site/Photo";
 import { RatingsStrip } from "@/components/site/sections/RatingsStrip";
-import { AWARDS } from "@/lib/content/reviews";
+import { AWARDS, formatScore } from "@/lib/content/reviews";
 import type { Locale } from "@/lib/db/schema";
 import { buildMetadata } from "@/lib/seo";
 
@@ -22,7 +22,7 @@ export default async function ReviewsPage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "reviews" });
   const ratings = AWARDS.flatMap((a) =>
-    a.score !== null && a.scale !== null ? [{ platform: a.platform, score: String(a.score), scale: String(a.scale) }] : [],
+    a.score !== null && a.scale !== null ? [{ platform: a.platform, score: formatScore(a.score), scale: String(a.scale) }] : [],
   );
 
   return (

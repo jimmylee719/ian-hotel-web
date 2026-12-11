@@ -1,4 +1,4 @@
-/** Guest ratings as large Newsreader numerals (gold on ink, accent on paper) over the platform in small caps. */
+/** Guest ratings as large Newsreader numerals (light blue on ink, accent on paper) over the platform in small caps. */
 export function RatingsStrip({ awards }: { awards: { platform: string; score: string; scale: string }[] }) {
   return (
     <ul className="ratings">

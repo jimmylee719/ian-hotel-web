@@ -648,7 +648,7 @@ main + .booking-dock {
   margin-top: var(--space-1);
 }
 .page-head-ink .page-sub {
-  color: var(--color-gold);
+  color: var(--color-on-ink-accent);
 }
 .page-head-ink .page-lead {
   color: var(--color-on-ink-muted);
@@ -687,7 +687,7 @@ main + .booking-dock {
   color: var(--color-accent);
 }
 .band-ink .chapter-num {
-  color: var(--color-gold);
+  color: var(--color-on-ink-accent);
 }
 .chapter-title {
   font-family: var(--font-cjk);
@@ -804,7 +804,7 @@ main + .booking-dock {
   color: var(--color-accent);
 }
 .band-ink .ratings-score {
-  color: var(--color-gold);
+  color: var(--color-on-ink-accent);
 }
 .ratings-score small {
   font-size: 18px;
@@ -927,47 +927,165 @@ main.home ~ .foot-band {
   margin-top: 0;
 }
 
-/* ---------- hero: copy | arch | vertical tagline ---------- */
-.home-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 440px minmax(0, 1fr);
-  grid-template-areas: "copy arch title";
-  gap: 44px;
-  align-items: center;
+/* ---------- line scene (2026-12-11): the city in brand-blue lines, the tagline over its sky, the story below ---------- */
+.line-scene {
+  position: relative;
   /* The bottom padding leaves room for the upper half of the floating booking bar. */
-  padding: var(--space-5) 0 calc(var(--space-7) + 48px);
+  padding: var(--space-3) 0 calc(var(--space-7) + 48px);
 }
-.home-hero .tagline {
-  grid-area: title;
-  font-size: 38px;
+.line-scene-pin {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.line-scene-stage {
+  position: relative;
+  grid-area: 1 / 1;
+  aspect-ratio: 1440 / 800;
+  color: var(--color-brand);
+}
+.line-scene-poster,
+.line-scene-mount {
+  position: absolute;
+  inset: 0;
+}
+.line-scene-poster svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.line-scene-poster-tall {
+  display: none;
+}
+.line-scene-mount:empty {
+  display: none;
+}
+.line-scene-copy {
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: start;
+  position: relative;
+  display: flex;
+  gap: var(--space-5);
+  padding-top: var(--space-4);
+}
+.line-scene .tagline {
+  font-size: 32px;
   letter-spacing: 0.24em;
-  height: 470px;
-  color: var(--color-on-ink);
+  height: 360px;
+  margin: 0;
+  color: var(--color-ink);
 }
-.home-hero .tagline span + span {
+.line-scene .tagline span + span {
   padding-top: 1.2em;
 }
-.home-hero .arch-photo {
-  grid-area: arch;
-}
-.home-hero-copy {
-  grid-area: copy;
-  font-family: var(--font-cjk);
-  font-size: 15px;
-  line-height: 2.1;
-  color: var(--color-on-ink-muted);
-}
-.home-hero-copy p {
+.line-scene-en {
+  writing-mode: vertical-rl;
   margin: 0;
-  max-width: 22em;
-}
-.home-hero-copy .home-hero-en {
   font-family: var(--font-en-stack);
   font-style: italic;
-  font-size: 26px;
-  line-height: 1.35;
-  color: var(--color-gold);
-  margin-bottom: var(--space-3);
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  color: var(--color-accent);
+}
+.line-scene-captions {
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: var(--space-4) 0 0;
+  border-top: 1px solid var(--color-line);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+.line-scene-captions li {
+  font-family: var(--font-cjk);
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--color-muted-text);
+}
+.line-scene-captions p {
+  margin: 0;
+}
+.line-scene-num {
+  display: block;
+  font-family: var(--font-en-stack);
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--color-brand);
+  margin-bottom: var(--space-1);
+}
+.line-scene-captions .text-link {
+  margin-top: var(--space-2);
+}
+.line-scene-mount canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Live (the 3D scene runs): the section is four screens tall, its stage pinned to the viewport, and one caption
+   shows per beat. Without data-live (poster path) everything above stays a plain stacked layout. */
+.line-scene[data-live] {
+  height: 400vh;
+  height: 400svh;
+  padding: 0;
+}
+.line-scene[data-live] .line-scene-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  grid-template-rows: minmax(0, 1fr);
+}
+.line-scene[data-live] .line-scene-stage {
+  aspect-ratio: auto;
+  height: 100%;
+}
+.line-scene[data-ready] .line-scene-poster {
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+/* Transitions only once the scene has settled, so switching from the stacked layout does not fade stale captions. */
+.line-scene[data-settled] .line-scene-copy {
+  transition: opacity 0.5s var(--ease);
+}
+.line-scene[data-live]:not([data-beat="0"]) .line-scene-copy {
+  opacity: 0;
+}
+.line-scene[data-live] .line-scene-captions {
+  grid-area: 1 / 1;
+  align-self: end;
+  /* Every caption sits in the same cell, so the block is as tall as the tallest one and never grows over the stage. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  /* Above the floating booking bar. */
+  margin: 0 0 calc(var(--space-8) + 40px);
+  padding: 0;
+  border: 0;
+  max-width: 24em;
+}
+/* Inactive captions are only faded, never visibility-hidden: screen readers still read all four in order and the CTA
+   stays in tab order (it shows itself when focused). */
+.line-scene[data-live] .line-scene-captions li {
+  grid-area: 1 / 1;
+  align-self: end;
+  font-size: 18px;
+  color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-paper) 86%, transparent);
+  padding: var(--space-2) var(--space-3);
+  opacity: 0;
+  pointer-events: none;
+}
+.line-scene[data-settled] .line-scene-captions li {
+  transition: opacity 0.45s var(--ease);
+}
+.line-scene[data-beat="1"] .line-scene-captions li[data-beat="1"],
+.line-scene[data-beat="2"] .line-scene-captions li[data-beat="2"],
+.line-scene[data-beat="3"] .line-scene-captions li[data-beat="3"],
+.line-scene[data-beat="4"] .line-scene-captions li[data-beat="4"],
+.line-scene[data-live] .line-scene-captions li:focus-within {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 /* ---------- floating booking bar: paper card overlapping the ink/paper edge by half its height ---------- */
@@ -1042,38 +1160,16 @@ html:lang(en) .home-statement-text {
 }
 
 @media (max-width: 1100px) {
-  .home-hero {
-    gap: var(--space-5);
+  .line-scene .tagline {
+    font-size: 24px;
+    height: 272px;
   }
-  .home-hero .tagline {
-    font-size: 32px;
-    height: 400px;
+  .line-scene-captions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* Stacked: tagline (horizontal) above the arch, copy below it. */
 @media (max-width: 900px) {
-  .home-hero {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "title" "arch" "copy";
-    gap: var(--space-4);
-    padding-top: var(--space-3);
-  }
-  .home-hero .tagline {
-    writing-mode: horizontal-tb;
-    height: auto;
-    justify-self: start;
-    font-size: 28px;
-    letter-spacing: 0.16em;
-    line-height: 1.5;
-  }
-  .home-hero .tagline span + span {
-    margin: 0;
-    padding: 0;
-  }
-  .home-hero-copy p {
-    max-width: 34em;
-  }
   .home-statement {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-3);
@@ -1086,18 +1182,11 @@ html:lang(en) .home-statement-text {
 @media (max-width: 700px) {
   /* The stacked bar is tall and its height varies by locale, so it overlaps the hero by a fixed amount instead of
      half its height. */
-  .home-hero {
+  .line-scene {
     padding-bottom: calc(var(--space-6) + 72px);
   }
   .home-booking {
     transform: translateY(-72px);
-  }
-  .home-hero .tagline {
-    font-size: 24px;
-    letter-spacing: 0.12em;
-  }
-  .home-hero-copy .home-hero-en {
-    font-size: 21px;
   }
   .home-booking .booking {
     margin-top: 0;
@@ -1281,7 +1370,7 @@ html:lang(en) .home-statement-text {
   cursor: zoom-in;
 }
 /* The frame clips its content (overflow: hidden), so the global 3px-outside focus ring would be cut off: draw it
-   inside the button as a fallback, and on the frame itself where :has() is supported (accent on paper, gold on ink). */
+   inside the button as a fallback, and on the frame itself where :has() is supported (accent on paper, light blue on ink). */
 .frame-open:focus-visible {
   outline-offset: -4px;
 }
@@ -1294,7 +1383,7 @@ html:lang(en) .home-statement-text {
     outline-offset: 3px;
   }
   .band-ink .frame:has(> .frame-open:focus-visible) {
-    outline-color: var(--color-gold);
+    outline-color: var(--color-on-ink-accent);
   }
 }
 /* Full-size viewer: a <dialog> showing the photo at its source size (up to 1100px). */
@@ -1309,7 +1398,7 @@ html:lang(en) .home-statement-text {
   color: var(--color-ink);
 }
 .lightbox::backdrop {
-  background: rgb(43 36 31 / 0.85);
+  background: rgb(29 44 66 / 0.85);
 }
 .lightbox figure {
   margin: 0;
@@ -1416,7 +1505,7 @@ html:lang(en) .home-statement-text {
 }
 .room-cta .price {
   font-size: 32px;
-  color: var(--color-gold);
+  color: var(--color-on-ink-accent);
 }
 .room-cta .price small,
 .room-cta-note {
@@ -1498,7 +1587,7 @@ html:lang(en) .home-statement-text {
   margin-bottom: 0;
 }
 .band-ink .prose li::marker {
-  color: var(--color-gold);
+  color: var(--color-on-ink-accent);
 }
 .split-text .prose,
 .grid3-text .prose {
@@ -1643,4 +1732,65 @@ html:lang(en) .home-statement-text {
   color: var(--color-muted-text);
   font-size: 15px;
   overflow-wrap: anywhere;
+}
+
+/* line-scene: phones — tagline above a tall poster, the story stacked under it */
+@media (max-width: 767px) {
+  .line-scene-copy {
+    grid-area: auto;
+    order: -1;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-top: var(--space-2);
+  }
+  .line-scene .tagline {
+    writing-mode: horizontal-tb;
+    height: auto;
+    font-size: 26px;
+    letter-spacing: 0.14em;
+  }
+  .line-scene .tagline span + span {
+    margin: 0;
+    padding: 0;
+  }
+  .line-scene-en {
+    writing-mode: horizontal-tb;
+    font-size: 18px;
+  }
+  .line-scene-stage {
+    grid-area: auto;
+    aspect-ratio: 390 / 400;
+    max-height: 60vh;
+  }
+  .line-scene-poster-wide {
+    display: none;
+  }
+  .line-scene-poster-tall {
+    display: block;
+  }
+  .line-scene-captions {
+    position: static;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+  }
+  .line-scene[data-live] {
+    height: 300vh;
+    height: 300svh;
+  }
+  .line-scene[data-live] .line-scene-pin {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    padding-top: var(--space-2);
+  }
+  .line-scene[data-live] .line-scene-stage {
+    max-height: none;
+  }
+  .line-scene[data-live] .line-scene-captions {
+    grid-area: auto;
+    max-width: none;
+    margin: 0 0 calc(var(--space-7) + 56px);
+  }
+  .line-scene[data-live] .line-scene-captions li {
+    font-size: 16px;
+  }
 }

@@ -64,7 +64,14 @@
     "chapterRoomsEn": "Rooms",
     "chapterSpacesEn": "Shared spaces",
     "chapterAccessEn": "Getting here",
-    "storyMore": "브랜드 스토리 읽기"
+    "storyMore": "브랜드 스토리 읽기",
+    "scene": {
+      "arrive": "MRT 난징싼민역 4번 출구로 나와 난징동로를 따라 걸으면 저희 건물입니다.",
+      "desk": "엘리베이터로 5층에 오르면, 프런트의 불은 24시간 켜져 있습니다.",
+      "room": "낮에는 도시로 나가고, 밤에는 집 같은 방으로 돌아오세요.",
+      "light": "난징동로 5단의 5층에서, 멀리서 오신 당신을 위해 불을 밝혀 둡니다.",
+      "cta": "객실 검색"
+    }
   },
   "booking": {
     "title": "빈 객실 검색",

@@ -4,9 +4,9 @@ import { BookingBar } from "@/components/layout/BookingBar";
 import { INLINE_BOOKING_ID } from "@/components/site/BookingDock";
 import { loadProperty, loadRooms } from "@/components/site/data";
 import { JsonLd } from "@/components/site/JsonLd";
-import { ArchPhoto } from "@/components/site/sections/ArchPhoto";
 import { Band } from "@/components/site/sections/Band";
 import { Chapter } from "@/components/site/sections/Chapter";
+import { LineScene } from "@/components/site/sections/LineScene";
 import { PhotoGrid3 } from "@/components/site/sections/PhotoGrid3";
 import { PhotoSplit } from "@/components/site/sections/PhotoSplit";
 import { RatingsStrip } from "@/components/site/sections/RatingsStrip";
@@ -14,7 +14,7 @@ import { Reveal } from "@/components/site/sections/Reveal";
 import { Link } from "@/i18n/navigation";
 import { FACILITY_PHOTOS } from "@/lib/content/facility-photos";
 import { HOME_PHOTOS, featuredRoomPhotos } from "@/lib/content/home-photos";
-import { HOME_AWARDS } from "@/lib/content/reviews";
+import { formatScore, HOME_AWARDS } from "@/lib/content/reviews";
 import type { Locale } from "@/lib/db/schema";
 import { hotelJsonLd, MAP_URL } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/seo";
@@ -53,26 +53,19 @@ export default async function Home({ params }: Props) {
   // storyLead + storyBody1 read as one statement; spaced scripts need a space between the sentences.
   const statement = [t("storyLead"), t("storyBody1")].join(locale === "en" || locale === "ko" ? " " : "");
   const photoAlt = (key: string) => fp(FACILITY_PHOTOS[key]);
-  const ratings = HOME_AWARDS.flatMap((a) => (a.score !== null && a.scale !== null ? [{ platform: a.platform, score: String(a.score), scale: String(a.scale) }] : []));
+  const ratings = HOME_AWARDS.flatMap((a) => (a.score !== null && a.scale !== null ? [{ platform: a.platform, score: formatScore(a.score), scale: String(a.scale) }] : []));
 
   return (
     <main id="main" className="wrap home">
       {property && <JsonLd data={hotelJsonLd(property, locale)} />}
 
-      <Band theme="ink" className="home-hero-band">
-        <section className="home-hero">
-          <h1 className="tagline" lang={taglineLang}>
-            <span>{t("taglineFirst")}</span>
-            <span>{t("taglineSecond")}</span>
-          </h1>
-          <ArchPhoto src={HOME_PHOTOS.arch} alt={t("storyPhotoAlt")} priority />
-          <div className="home-hero-copy">
-            <p className="home-hero-en" lang="en">
-              {t("taglineEn")}
-            </p>
-            <p>{t("intro")}</p>
-          </div>
-        </section>
+      <Band theme="paper" className="line-scene-band">
+        <LineScene
+          tagline={{ first: t("taglineFirst"), second: t("taglineSecond"), en: t("taglineEn"), lang: taglineLang }}
+          captions={{ arrive: t("scene.arrive"), desk: t("scene.desk"), room: t("scene.room"), light: t("scene.light") }}
+          cta={t("scene.cta")}
+          ctaHref={`#${INLINE_BOOKING_ID}`}
+        />
       </Band>
 
       <Band theme="paper" className="home-booking-band">
