@@ -14,7 +14,7 @@ import { Reveal } from "@/components/site/sections/Reveal";
 import { Link } from "@/i18n/navigation";
 import { FACILITY_PHOTOS } from "@/lib/content/facility-photos";
 import { HOME_PHOTOS, featuredRoomPhotos } from "@/lib/content/home-photos";
-import { HOME_AWARDS } from "@/lib/content/reviews";
+import { formatScore, HOME_AWARDS } from "@/lib/content/reviews";
 import type { Locale } from "@/lib/db/schema";
 import { hotelJsonLd, MAP_URL } from "@/lib/jsonld";
 import { buildMetadata } from "@/lib/seo";
@@ -53,7 +53,7 @@ export default async function Home({ params }: Props) {
   // storyLead + storyBody1 read as one statement; spaced scripts need a space between the sentences.
   const statement = [t("storyLead"), t("storyBody1")].join(locale === "en" || locale === "ko" ? " " : "");
   const photoAlt = (key: string) => fp(FACILITY_PHOTOS[key]);
-  const ratings = HOME_AWARDS.flatMap((a) => (a.score !== null && a.scale !== null ? [{ platform: a.platform, score: String(a.score), scale: String(a.scale) }] : []));
+  const ratings = HOME_AWARDS.flatMap((a) => (a.score !== null && a.scale !== null ? [{ platform: a.platform, score: formatScore(a.score), scale: String(a.scale) }] : []));
 
   return (
     <main id="main" className="wrap home">
