@@ -7,23 +7,27 @@
   --font-ja: "Shippori Mincho";
   --font-ko: "Gowun Batang";
 
-  --color-ink: #2b241f;
-  --color-paper: #efe8dc;
-  --color-accent: #8a5a33;
-  --color-muted: #7a6d61; /* large or decorative text only: 4.12:1 on paper */
-  --color-muted-text: #6b5f54; /* informational small text: 5.09:1 on paper, 5.56:1 on surface */
-  --color-line: #d6cab6;
-  --color-surface: #f7f2e9;
-  --color-accent-hover: #744a28;
-  --color-on-accent: #fbf6ee;
+  --color-ink: #1d2c42;
+  --color-paper: #f1eee7;
+  --color-accent: #2d5985;
+  --color-muted: #6c7686; /* large or decorative text only */
+  --color-muted-text: #555f6e; /* informational small text, >= 4.5:1 on paper and surface */
+  --color-line: #d5d6d2;
+  --color-surface: #f8f6f1;
+  --color-accent-hover: #214670;
+  --color-on-accent: #f7f9fc;
 
-  /* Ink theme (2026-11-25 redesign): only used inside .band-ink. */
-  --color-ink-surface: #352d27;
-  --color-on-ink: #efe6d8;
-  --color-on-ink-muted: #cbbfae;
-  --color-on-ink-faint: #a8998a;
-  --color-gold: #e3c9a6;
-  --color-ink-line: #4a3f37;
+  /* Brand (2026-12-11): the logo blue, for lines and large marks; amber only for lit lamps in the home scene. */
+  --color-brand: #5d89b4;
+  --color-lamp: #e8b04a;
+
+  /* Ink theme (navy since 2026-12-11): only used inside .band-ink. */
+  --color-ink-surface: #283a54;
+  --color-on-ink: #eef2f7;
+  --color-on-ink-muted: #bcc8d7;
+  --color-on-ink-faint: #93a3b8;
+  --color-on-ink-accent: #a9c7e8; /* links and marks inside ink bands */
+  --color-ink-line: #3a4d68;
   --shadow-float: 0 10px 30px rgba(0, 0, 0, 0.18); /* the floating booking bar only */
 
   --font-zh-stack: var(--font-zh), "Noto Serif TC", "Songti TC", "PMingLiU", serif;
@@ -97,12 +101,12 @@ a {
   --color-line: var(--color-ink-line);
   --color-muted-text: var(--color-on-ink-muted);
 }
-/* Links and focus on ink are gold, never accent; the accent CTA button keeps its own colours. */
+/* Links and focus on ink are light blue, never accent; the accent CTA button keeps its own colours. */
 .band-ink a:not(.cta) {
-  color: var(--color-gold);
+  color: var(--color-on-ink-accent);
 }
 .band-ink :focus-visible {
-  outline-color: var(--color-gold);
+  outline-color: var(--color-on-ink-accent);
 }
 .band-ink hr {
   border-color: var(--color-ink-line);
@@ -242,8 +246,8 @@ a {
 .nav .nav-menu-only {
   display: none;
 }
-/* Ink header: navigation (nav, brand, languages) stays on-ink with gold for hover and the current
-   page, rather than the blanket gold of `.band-ink a`; the book-now button keeps on-accent text. */
+/* Ink header: navigation (nav, brand, languages) stays on-ink with light blue for hover and the current
+   page, rather than the blanket light blue of `.band-ink a`; the book-now button keeps on-accent text. */
 .band-ink .site-head .nav a,
 .band-ink .site-head .brand {
   color: var(--color-on-ink);
@@ -258,7 +262,7 @@ a {
 .band-ink .site-head .nav a[aria-current="page"],
 .band-ink .site-head .nav .nav-book a,
 .band-ink .site-head .lang a:hover {
-  color: var(--color-gold);
+  color: var(--color-on-ink-accent);
 }
 .band-ink .site-head .head-cta {
   color: var(--color-on-accent);
@@ -431,7 +435,7 @@ a {
 
 /* ---------- footer ---------- */
 /* Always inside the full-bleed .band-ink (.foot-band): brand + contact, main links, secondary links.
-   Link lists stay on-ink with gold on hover; inline links (phone, email, social) are gold. */
+   Link lists stay on-ink with light blue on hover; inline links (phone, email, social) are light blue. */
 .foot-band {
   margin-top: var(--space-9);
 }
@@ -506,7 +510,7 @@ a {
   color: var(--color-on-ink);
 }
 .band-ink .foot-links a:hover {
-  color: var(--color-gold);
+  color: var(--color-on-ink-accent);
   text-decoration: none;
 }
 /* The "About NK" column (brand and company layer) carries a small title; its links line up with the others. */

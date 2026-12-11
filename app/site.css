@@ -648,7 +648,7 @@ main + .booking-dock {
   margin-top: var(--space-1);
 }
 .page-head-ink .page-sub {
-  color: var(--color-gold);
+  color: var(--color-on-ink-accent);
 }
 .page-head-ink .page-lead {
   color: var(--color-on-ink-muted);
@@ -687,7 +687,7 @@ main + .booking-dock {
   color: var(--color-accent);
 }
 .band-ink .chapter-num {
-  color: var(--color-gold);
+  color: var(--color-on-ink-accent);
 }
 .chapter-title {
   font-family: var(--font-cjk);
@@ -804,7 +804,7 @@ main + .booking-dock {
   color: var(--color-accent);
 }
 .band-ink .ratings-score {
-  color: var(--color-gold);
+  color: var(--color-on-ink-accent);
 }
 .ratings-score small {
   font-size: 18px;
@@ -966,7 +966,7 @@ main.home ~ .foot-band {
   font-style: italic;
   font-size: 26px;
   line-height: 1.35;
-  color: var(--color-gold);
+  color: var(--color-on-ink-accent);
   margin-bottom: var(--space-3);
 }
 
@@ -1281,7 +1281,7 @@ html:lang(en) .home-statement-text {
   cursor: zoom-in;
 }
 /* The frame clips its content (overflow: hidden), so the global 3px-outside focus ring would be cut off: draw it
-   inside the button as a fallback, and on the frame itself where :has() is supported (accent on paper, gold on ink). */
+   inside the button as a fallback, and on the frame itself where :has() is supported (accent on paper, light blue on ink). */
 .frame-open:focus-visible {
   outline-offset: -4px;
 }
@@ -1294,7 +1294,7 @@ html:lang(en) .home-statement-text {
     outline-offset: 3px;
   }
   .band-ink .frame:has(> .frame-open:focus-visible) {
-    outline-color: var(--color-gold);
+    outline-color: var(--color-on-ink-accent);
   }
 }
 /* Full-size viewer: a <dialog> showing the photo at its source size (up to 1100px). */
@@ -1309,7 +1309,7 @@ html:lang(en) .home-statement-text {
   color: var(--color-ink);
 }
 .lightbox::backdrop {
-  background: rgb(43 36 31 / 0.85);
+  background: rgb(29 44 66 / 0.85);
 }
 .lightbox figure {
   margin: 0;
@@ -1416,7 +1416,7 @@ html:lang(en) .home-statement-text {
 }
 .room-cta .price {
   font-size: 32px;
-  color: var(--color-gold);
+  color: var(--color-on-ink-accent);
 }
 .room-cta .price small,
 .room-cta-note {
@@ -1498,7 +1498,7 @@ html:lang(en) .home-statement-text {
   margin-bottom: 0;
 }
 .band-ink .prose li::marker {
-  color: var(--color-gold);
+  color: var(--color-on-ink-accent);
 }
 .split-text .prose,
 .grid3-text .prose {
